@@ -6,7 +6,6 @@ export default function StudentForm({ initialData, onSubmit, onCancel }) {
     email: '',
     phone: '',
     dateOfBirth: '',
-    address: '',
     ...initialData,
   });
   const [errors, setErrors] = useState({});
@@ -23,11 +22,14 @@ export default function StudentForm({ initialData, onSubmit, onCancel }) {
   const handleSubmit = (e) => {
     e.preventDefault();
     const errs = validate();
-    if (Object.keys(errs).length > 0) { setErrors(errs); return; }
-    onSubmit(form);
+    if (Object.keys(errs).length > 0) {
+      setErrors(errs);
+      return;
+    }
+    onSubmit({ ...form, address: '' });
   };
 
-  const set = (field) => (e) => setForm((f) => ({ ...f, [field]: e.target.value }));
+  const set = (field) => (e) => setForm((current) => ({ ...current, [field]: e.target.value }));
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
@@ -49,10 +51,6 @@ export default function StudentForm({ initialData, onSubmit, onCancel }) {
       <div>
         <label className="label">Ngày sinh</label>
         <input type="date" className="input-field" value={form.dateOfBirth || ''} onChange={set('dateOfBirth')} />
-      </div>
-      <div>
-        <label className="label">Địa chỉ</label>
-        <input className="input-field" value={form.address || ''} onChange={set('address')} />
       </div>
       <div className="flex justify-end gap-3 pt-2">
         <button type="button" onClick={onCancel} className="btn-secondary">Hủy</button>
