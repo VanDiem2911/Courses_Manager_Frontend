@@ -22,9 +22,9 @@ export default function Header() {
           {/* Logo */}
           <Link to="/" onClick={() => setIsMenuOpen(false)} className="flex items-center gap-1.5 shrink-0">
             <div className="h-7 px-2.5 bg-primary rounded flex items-center justify-center">
-              <span className="text-white font-extrabold text-xs tracking-wider">DUDI</span>
+              <span className="text-white font-extrabold text-xs tracking-wider">TN</span>
             </div>
-            <span className="font-semibold text-lg text-primary tracking-wide">software</span>
+            <span className="font-semibold text-lg text-primary tracking-wide">Trung Tâm TN</span>
           </Link>
 
           {/* Navigation Menu (Màn hình máy tính: hiện, di động: ẩn) */}

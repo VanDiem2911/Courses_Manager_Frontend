@@ -10,12 +10,12 @@ export default function Footer() {
           <div className="md:col-span-5 space-y-4">
             <Link to="/" className="flex items-center gap-1.5">
               <div className="h-7 px-2.5 bg-primary rounded flex items-center justify-center">
-                <span className="text-white font-extrabold text-xs tracking-wider">DUDI</span>
+                <span className="text-white font-extrabold text-xs tracking-wider">TN</span>
               </div>
-              <span className="font-semibold text-lg text-white tracking-wide">software</span>
+              <span className="font-semibold text-lg text-white tracking-wide">Trung Tâm TN</span>
             </Link>
             <p className="text-sm text-gray-400 leading-relaxed max-w-sm">
-              Tổ chức đào tạo lập trình thực chiến uy tín hàng đầu. Cam kết mang lại tri thức công nghệ thực chiến, hỗ trợ việc làm và fix bug 24/7 đồng hành cùng học viên.
+              Trung Tâm TN là tổ chức đào tạo lập trình thực chiến uy tín. Cam kết mang lại tri thức công nghệ thực chiến, hỗ trợ việc làm và fix bug 24/7 đồng hành cùng học viên.
             </p>
           </div>
 
@@ -52,7 +52,7 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2">
                 <span className="text-primary text-base">✉️</span>
-                <span>Email: contact@dudisoftware.edu.vn</span>
+                <span>Email: contact@tn.edu.vn</span>
               </li>
             </ul>
           </div>
@@ -61,7 +61,7 @@ export default function Footer() {
 
         {/* Bản quyền dưới cùng */}
         <div className="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
-          <p>© {new Date().getFullYear()} DUDI software. Bảo lưu mọi quyền.</p>
+          <p>© {new Date().getFullYear()} Trung Tâm TN. Bảo lưu mọi quyền.</p>
           <p className="flex gap-4">
             <span className="hover:text-gray-400 cursor-pointer">Chính sách bảo mật</span>
             <span>•</span>

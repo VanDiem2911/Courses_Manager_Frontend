@@ -72,7 +72,7 @@ export default function ContactPage() {
     <div className="max-w-7xl mx-auto px-4 py-12">
       <div className="text-center mb-12">
         <h1 className="text-3xl font-bold text-gray-800 mb-2">Liên hệ với chúng tôi</h1>
-        <p className="text-gray-500 max-w-lg mx-auto">Mọi thắc mắc, phản hồi hoặc yêu cầu tư vấn học tập, vui lòng gửi tin nhắn hoặc liên hệ trực tiếp với DUDI software.</p>
+        <p className="text-gray-500 max-w-lg mx-auto">Mọi thắc mắc, phản hồi hoặc yêu cầu tư vấn học tập, vui lòng gửi tin nhắn hoặc liên hệ trực tiếp với Trung Tâm TN.</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
@@ -83,7 +83,7 @@ export default function ContactPage() {
             <div className="space-y-4">
               <ContactInfoRow icon="🏢" title="Trụ sở chính" value="232 Nguyễn Thị Minh Khai, Quận 3, TP. Hồ Chí Minh" />
               <ContactInfoRow icon="📞" title="Hotline hỗ trợ" value="024.7300.8888" />
-              <ContactInfoRow icon="✉️" title="Email liên hệ" value="support@dudi.vn" />
+              <ContactInfoRow icon="✉️" title="Email liên hệ" value="support@tn.edu.vn" />
               <ContactInfoRow icon="🕒" title="Giờ làm việc" value="Thứ 2 - Thứ 7: 8:00 - 17:30" />
             </div>
           </div>
@@ -97,7 +97,7 @@ export default function ContactPage() {
               allowFullScreen=""
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="Google Map - DUDI software"
+              title="Google Map - Trung Tâm TN"
             ></iframe>
           </div>
         </div>

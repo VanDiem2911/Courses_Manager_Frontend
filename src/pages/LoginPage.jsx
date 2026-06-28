@@ -59,10 +59,10 @@ export default function LoginPage() {
       <div className="card w-full max-w-md">
         <div className="text-center mb-8">
           <div className="h-10 px-4 bg-primary rounded flex items-center justify-center mx-auto mb-3 w-fit">
-            <span className="text-white font-extrabold text-sm tracking-wider">DUDI</span>
+            <span className="text-white font-extrabold text-sm tracking-wider">TN</span>
           </div>
           <h1 className="text-2xl font-bold text-gray-800">Đăng nhập</h1>
-          <p className="text-gray-500 text-sm mt-1">DUDI software - Hệ thống quản lý khóa học</p>
+          <p className="text-gray-500 text-sm mt-1">Trung Tâm TN - Hệ thống quản lý khóa học</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">

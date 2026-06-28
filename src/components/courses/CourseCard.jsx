@@ -65,7 +65,7 @@ export default function CourseCard({ course, index = 0 }) {
           <div className="flex items-center gap-2">
             <span className="w-6 h-0.5 bg-primary"></span>
             <span className="text-xs font-bold text-primary uppercase tracking-widest">
-              KHÓA HỌC DUDI SOFTWARE
+              KHÓA HỌC TRUNG TÂM TN
             </span>
             <Badge status={course.status} />
           </div>

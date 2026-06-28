@@ -18,7 +18,7 @@ export default function NewsListPage() {
     <div className="max-w-7xl mx-auto px-4 py-8">
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-gray-800">Tin tức & Sự kiện</h1>
-        <p className="text-gray-500 text-sm mt-1">Cập nhật tin tức, sự kiện và các chương trình ưu đãi mới nhất tại DUDI software</p>
+        <p className="text-gray-500 text-sm mt-1">Cập nhật tin tức, sự kiện và các chương trình ưu đãi mới nhất tại Trung Tâm TN</p>
       </div>
 
       {loading ? (

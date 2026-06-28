@@ -90,7 +90,7 @@ export default function CourseDetailPage() {
                     {course.name}
                   </h1>
                   <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest block mt-0.5">
-                    KHÓA HỌC DUDI SOFTWARE • ĐÀO TẠO THỰC CHIẾN
+                    KHÓA HỌC TRUNG TÂM TN • ĐÀO TẠO THỰC CHIẾN
                   </span>
                 </div>
               </div>

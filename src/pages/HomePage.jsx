@@ -62,11 +62,11 @@ export default function HomePage() {
             <div className="lg:col-span-7 space-y-6">
               <div>
                 <span className="text-xs font-bold text-primary uppercase tracking-widest bg-red-100 px-3 py-1 rounded-full">Giới thiệu về chúng tôi</span>
-                <h2 className="text-3xl font-bold text-gray-800 mt-4 leading-tight">DUDI software - Nâng tầm tri thức công nghệ thực chiến</h2>
+                <h2 className="text-3xl font-bold text-gray-800 mt-4 leading-tight">Trung Tâm TN - Nâng tầm tri thức công nghệ thực chiến</h2>
               </div>
               
               <p className="text-gray-600 leading-relaxed text-sm">
-                Được thành lập từ tâm huyết của các chuyên gia công nghệ đầu ngành, **DUDI software** là tổ chức đào tạo lập trình thực chiến uy tín hàng đầu. Sứ mệnh của chúng tôi không chỉ dừng lại ở việc giảng dạy lý thuyết, mà là đồng hành, dẫn dắt học viên làm chủ công nghệ và sẵn sàng đáp ứng mọi yêu cầu tuyển dụng thực tế của doanh nghiệp.
+                Được thành lập từ tâm huyết của các chuyên gia công nghệ đầu ngành, Trung Tâm TN là tổ chức đào tạo lập trình thực chiến uy tín. Sứ mệnh của chúng tôi không chỉ dừng lại ở việc giảng dạy lý thuyết, mà là đồng hành, dẫn dắt học viên làm chủ công nghệ và sẵn sàng đáp ứng mọi yêu cầu tuyển dụng thực tế của doanh nghiệp.
               </p>
 
               <div className="space-y-4">
@@ -139,7 +139,7 @@ export default function HomePage() {
           <div className="flex justify-between items-center mb-8">
             <div>
               <h2 className="text-2xl font-bold text-gray-800">Tin tức mới nhất</h2>
-              <p className="text-gray-500 text-sm mt-1">Cập nhật tin tức công nghệ và sự kiện nổi bật của DUDI software</p>
+              <p className="text-gray-500 text-sm mt-1">Cập nhật tin tức công nghệ và sự kiện nổi bật của Trung Tâm TN</p>
             </div>
             <Link to="/news" className="btn-secondary text-sm">Xem tất cả tin tức →</Link>
           </div>
