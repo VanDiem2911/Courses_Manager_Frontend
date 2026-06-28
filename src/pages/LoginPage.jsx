@@ -43,6 +43,17 @@ export default function LoginPage() {
 
   const set = (field) => (e) => setForm((f) => ({ ...f, [field]: e.target.value }));
 
+  const handleQuickLogin = (role) => {
+    let email = '';
+    const password = '123456';
+    if (role === 'admin') email = 'admin@gmail.com';
+    else if (role === 'teacher') email = 'teacher@gmail.com';
+    else if (role === 'student') email = 'student@gmail.com';
+    
+    setForm({ email, password });
+    setErrors({});
+  };
+
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
       <div className="card w-full max-w-md">
@@ -94,6 +105,39 @@ export default function LoginPage() {
             Đăng ký ngay
           </Link>
         </p>
+
+        {/* Điền nhanh tài khoản test */}
+        <div className="mt-6 border-t pt-4">
+          <p className="text-center text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-3">
+            Điền nhanh tài khoản demo
+          </p>
+          <div className="grid grid-cols-3 gap-2">
+            <button
+              type="button"
+              onClick={() => handleQuickLogin('student')}
+              className="text-xs py-2 px-1 border border-gray-200 hover:border-primary hover:bg-red-50/20 text-gray-600 hover:text-primary rounded-xl font-bold transition-all hover:scale-105 active:scale-95 flex flex-col items-center justify-center gap-1 shadow-sm cursor-pointer"
+            >
+              <span className="text-sm">🎓</span>
+              <span>Học viên</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => handleQuickLogin('teacher')}
+              className="text-xs py-2 px-1 border border-gray-200 hover:border-primary hover:bg-red-50/20 text-gray-600 hover:text-primary rounded-xl font-bold transition-all hover:scale-105 active:scale-95 flex flex-col items-center justify-center gap-1 shadow-sm cursor-pointer"
+            >
+              <span className="text-sm">👨‍🏫</span>
+              <span>Giảng viên</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => handleQuickLogin('admin')}
+              className="text-xs py-2 px-1 border border-gray-200 hover:border-primary hover:bg-red-50/20 text-gray-600 hover:text-primary rounded-xl font-bold transition-all hover:scale-105 active:scale-95 flex flex-col items-center justify-center gap-1 shadow-sm cursor-pointer"
+            >
+              <span className="text-sm">⚙️</span>
+              <span>Admin</span>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   );
