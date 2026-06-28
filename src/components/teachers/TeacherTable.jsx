@@ -8,6 +8,7 @@ export default function TeacherTable({ teachers, onEdit, onDelete }) {
       <table className="w-full text-sm">
         <thead>
           <tr className="border-b border-gray-200 text-left text-gray-500">
+            <th className="pb-3 pr-4 font-medium">Ảnh</th>
             <th className="pb-3 pr-4 font-medium">Họ tên</th>
             <th className="pb-3 pr-4 font-medium">Email</th>
             <th className="pb-3 pr-4 font-medium">Điện thoại</th>
@@ -19,6 +20,13 @@ export default function TeacherTable({ teachers, onEdit, onDelete }) {
         <tbody className="divide-y divide-gray-100">
           {teachers.map((t) => (
             <tr key={t.id} className="hover:bg-gray-50">
+              <td className="py-3 pr-4">
+                <img
+                  src={t.imageUrl || 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=120&auto=format&fit=crop&q=60'}
+                  alt={t.fullName}
+                  className="h-10 w-10 rounded-full object-cover border"
+                />
+              </td>
               <td className="py-3 pr-4 font-medium text-gray-800">{t.fullName}</td>
               <td className="py-3 pr-4 text-gray-600">{t.email}</td>
               <td className="py-3 pr-4 text-gray-600">{t.phone}</td>

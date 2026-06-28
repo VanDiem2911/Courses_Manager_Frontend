@@ -10,6 +10,7 @@ export default function CourseForm({ initialData, onSubmit, onCancel }) {
     description: '',
     teacherId: '',
     schedule: '',
+    location: '',
     images: [],
     startDate: '',
     endDate: '',
@@ -214,6 +215,16 @@ export default function CourseForm({ initialData, onSubmit, onCancel }) {
           />
         </div>
       )}
+
+      <div>
+        <label className="label">Địa điểm học</label>
+        <input
+          className="input-field"
+          value={form.location || ''}
+          onChange={set('location')}
+          placeholder="VD: 232 Nguyễn Thị Minh Khai"
+        />
+      </div>
 
       {/* Quản lý Album hình ảnh động (Mỗi ảnh một dòng) */}
       <div className="space-y-2">

@@ -16,6 +16,59 @@
 }
 
 @layer components {
+  .reveal-from-left {
+    animation: revealFromLeft 0.75s ease-out both;
+  }
+  .reveal-from-right {
+    animation: revealFromRight 0.75s ease-out both;
+  }
+  .reveal-from-top {
+    animation: revealFromTop 0.75s ease-out both;
+  }
+  .reveal-from-bottom {
+    animation: revealFromBottom 0.75s ease-out both;
+  }
+  .reveal-delay-100 {
+    animation-delay: 100ms;
+  }
+  .reveal-delay-200 {
+    animation-delay: 200ms;
+  }
+  .reveal-delay-300 {
+    animation-delay: 300ms;
+  }
+  .reveal-delay-400 {
+    animation-delay: 400ms;
+  }
+  .scroll-reveal {
+    --reveal-x: 0;
+    --reveal-y: 24px;
+    opacity: 0;
+    transform: translate(var(--reveal-x), var(--reveal-y));
+    transition: opacity 0.7s ease, transform 0.7s ease;
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+  .scroll-reveal.is-visible {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  .scroll-left {
+    --reveal-x: -36px;
+    --reveal-y: 0;
+  }
+  .scroll-right {
+    --reveal-x: 36px;
+    --reveal-y: 0;
+  }
+  .scroll-top {
+    --reveal-x: 0;
+    --reveal-y: -28px;
+  }
+  .scroll-bottom {
+    --reveal-x: 0;
+    --reveal-y: 28px;
+  }
   .btn-primary {
     @apply bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary-dark hover:-translate-y-0.5 hover:scale-[1.02] hover:shadow-md hover:shadow-red-200 active:translate-y-0 active:scale-100 active:shadow-none transition-all duration-200 font-medium cursor-pointer;
   }
@@ -64,5 +117,63 @@
   }
   .nav-link-custom:hover::after {
     width: 100%;
+  }
+}
+
+@keyframes revealFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-36px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes revealFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(36px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes revealFromTop {
+  from {
+    opacity: 0;
+    transform: translateY(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes revealFromBottom {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-from-left,
+  .reveal-from-right,
+  .reveal-from-top,
+  .reveal-from-bottom {
+    animation: none;
+  }
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

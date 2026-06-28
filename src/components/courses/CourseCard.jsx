@@ -42,7 +42,7 @@ export default function CourseCard({ course, index = 0 }) {
   const part2 = words.slice(midPoint).join(' ');
 
   return (
-    <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow duration-300">
+    <div className={`bg-white p-6 rounded-3xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow duration-300 ${isEven ? 'reveal-from-left' : 'reveal-from-right'}`}>
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         
         {/* Cột Trái (6/12): Lưới 6 hình ảnh bo tròn (3x2) */}
@@ -85,6 +85,10 @@ export default function CourseCard({ course, index = 0 }) {
             <div className="flex items-center gap-2.5">
               <span className="text-primary text-base font-bold">✓</span>
               <span>Lịch học: <strong className="text-gray-800 font-bold">{course.schedule || 'Thứ 2 - 4 - 6, 18:00 - 20:00'}</strong></span>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <span className="text-primary text-base font-bold">✓</span>
+              <span>Địa điểm: <strong className="text-gray-800 font-bold">{course.location || '232 Nguyễn Thị Minh Khai'}</strong></span>
             </div>
             <div className="flex items-center gap-2.5">
               <span className="text-primary text-base font-bold">✓</span>

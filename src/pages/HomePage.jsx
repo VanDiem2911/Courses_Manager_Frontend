@@ -2,33 +2,100 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import courseApi from '../api/courseApi';
 import newsApi from '../api/newsApi';
+import teacherApi from '../api/teacherApi';
 import CourseCard from '../components/courses/CourseCard';
 import NewsCard from '../components/news/NewsCard';
 import Loading from '../components/common/Loading';
 
+const BANNERS = [
+  '/images/khoa-hoc-du-lieu-ai.png',
+  '/images/claude-ai-thuc-chien-tu-co-ban-den-ung-dung-thuc-te.png',
+  '/images/314-thiet-ke-web.png',
+  '/images/313-seo-wordpress.png',
+];
+
+const PROMO_IMAGES = [
+  '/images/307-ungdung-ai.png',
+  '/images/devops-ci-cd-khtn-csc-k311.jpg',
+  '/images/314-chuyenvien-do-hoa-web.png',
+];
+
 export default function HomePage() {
   const [courses, setCourses] = useState([]);
   const [news, setNews] = useState([]);
+  const [teachers, setTeachers] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [activeBanner, setActiveBanner] = useState(0);
 
   useEffect(() => {
     setLoading(true);
     Promise.all([
       courseApi.getAll(),
-      newsApi.getAll()
-    ]).then(([courseRes, newsRes]) => {
+      newsApi.getAll(),
+      teacherApi.getAll()
+    ]).then(([courseRes, newsRes, teacherRes]) => {
       setCourses((courseRes.data.data || []).slice(0, 4));
       setNews((newsRes.data.data || []).slice(0, 3));
+      setTeachers((teacherRes.data.data || []).slice(0, 8));
     }).catch((err) => {
       console.error("Lỗi khi tải dữ liệu trang chủ", err);
     }).finally(() => setLoading(false));
   }, []);
 
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveBanner((current) => (current + 1) % BANNERS.length);
+    }, 3000);
+
+    return () => clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    const elements = document.querySelectorAll('[data-scroll-reveal]');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle('is-visible', entry.isIntersecting);
+        });
+      },
+      { threshold: 0.18, rootMargin: '0px 0px -8% 0px' }
+    );
+
+    elements.forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, [loading, courses.length, teachers.length, news.length]);
+
   return (
     <div>
       {/* Hero */}
-      <section className="bg-gradient-to-br from-primary to-primary-dark text-white py-20 px-4">
-        <div className="max-w-4xl mx-auto text-center">
+      <section className="relative w-full overflow-hidden bg-gray-100 scroll-reveal scroll-top" data-scroll-reveal>
+        <div className="relative aspect-[4/1] min-h-[180px] max-h-[520px]">
+          {BANNERS.map((banner, index) => (
+            <img
+              key={banner}
+              src={banner}
+              alt={`Banner ${index + 1}`}
+              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
+                activeBanner === index ? 'opacity-100' : 'opacity-0'
+              }`}
+            />
+          ))}
+
+          <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2">
+            {BANNERS.map((_, index) => (
+              <button
+                key={index}
+                type="button"
+                onClick={() => setActiveBanner(index)}
+                aria-label={`Chọn banner ${index + 1}`}
+                className={`h-3 w-3 rounded-full transition-colors ${
+                  activeBanner === index ? 'bg-primary' : 'bg-gray-500/50'
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+        <div className="hidden">
           <h1 className="text-4xl md:text-5xl font-bold mb-4 leading-tight">
             Học kỹ năng mới, <br /> Mở cơ hội mới
           </h1>
@@ -59,7 +126,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             {/* Left Col: Description (7/12) */}
-            <div className="lg:col-span-7 space-y-6">
+            <div className="lg:col-span-7 space-y-6 scroll-reveal scroll-left" data-scroll-reveal>
               <div>
                 <span className="text-xs font-bold text-primary uppercase tracking-widest bg-red-100 px-3 py-1 rounded-full">Giới thiệu về chúng tôi</span>
                 <h2 className="text-3xl font-bold text-gray-800 mt-4 leading-tight">Trung Tâm TN - Nâng tầm tri thức công nghệ thực chiến</h2>
@@ -89,7 +156,7 @@ export default function HomePage() {
             </div>
 
             {/* Right Col: Interactive Visual (5/12) */}
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-5 scroll-reveal scroll-right" style={{ '--reveal-delay': '100ms' }} data-scroll-reveal>
               <div className="bg-white border p-6 rounded-2xl shadow-sm relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-24 h-24 bg-red-100 rounded-full filter blur-xl opacity-50 -mr-8 -mt-8"></div>
                 <div className="relative z-10 space-y-6">
@@ -110,8 +177,10 @@ export default function HomePage() {
         </div>
       </section>
 
+      <PromoGallery />
+
       {/* Featured Courses */}
-      <section className="py-14 px-4">
+      <section className="py-12 px-4 bg-white scroll-reveal scroll-bottom" data-scroll-reveal>
         <div className="max-w-7xl mx-auto">
           <div className="flex justify-between items-center mb-8">
             <div>
@@ -126,7 +195,54 @@ export default function HomePage() {
           ) : (
             <div className="grid grid-cols-1 gap-8">
               {courses.map((course, index) => (
-                <CourseCard key={course.id} course={course} index={index} />
+                <div
+                  key={course.id}
+                  className={`scroll-reveal ${index % 2 === 0 ? 'scroll-left' : 'scroll-right'}`}
+                  data-scroll-reveal
+                >
+                  <CourseCard course={course} index={index} />
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Teachers */}
+      <section className="py-12 px-4 bg-sky-50 border-t scroll-reveal scroll-top" data-scroll-reveal>
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-8">
+            <h2 className="text-2xl font-bold text-blue-700 uppercase">Đội ngũ giáo viên</h2>
+          </div>
+
+          {loading ? (
+            <Loading />
+          ) : teachers.length === 0 ? (
+            <div className="text-center py-8 text-gray-400 text-sm">Chưa có thông tin giảng viên.</div>
+          ) : (
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+              {teachers.map((teacher, index) => (
+                <Link
+                  key={teacher.id}
+                  to={`/teachers/${teacher.id}`}
+                  className="group text-center scroll-reveal scroll-bottom"
+                  style={{ '--reveal-delay': `${index * 80}ms` }}
+                  data-scroll-reveal
+                >
+                  <div className="mx-auto h-32 w-32 sm:h-36 sm:w-36 rounded-full border-4 border-white bg-white shadow-md overflow-hidden transition-transform group-hover:scale-105">
+                    <img
+                      src={teacher.imageUrl || 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=300&auto=format&fit=crop&q=60'}
+                      alt={teacher.fullName}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                  <h3 className="mt-3 font-bold text-gray-800 group-hover:text-primary transition-colors">
+                    {teacher.fullName}
+                  </h3>
+                  <p className="text-xs text-gray-500 mt-1 line-clamp-1">
+                    {teacher.specialization || 'Giảng viên'}
+                  </p>
+                </Link>
               ))}
             </div>
           )}
@@ -134,7 +250,7 @@ export default function HomePage() {
       </section>
 
       {/* Latest News */}
-      <section className="py-14 px-4 bg-white border-t">
+      <section className="py-12 px-4 bg-white border-t scroll-reveal scroll-left" data-scroll-reveal>
         <div className="max-w-7xl mx-auto">
           <div className="flex justify-between items-center mb-8">
             <div>
@@ -159,7 +275,7 @@ export default function HomePage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-primary-light py-14 px-4">
+      <section className="bg-primary-light py-14 px-4 scroll-reveal scroll-bottom" data-scroll-reveal>
         <div className="max-w-2xl mx-auto text-center">
           <h2 className="text-2xl font-bold text-gray-800 mb-3">Bắt đầu học ngay hôm nay</h2>
           <p className="text-gray-600 mb-6">Đăng ký tài khoản miễn phí và bắt đầu hành trình học tập của bạn.</p>
@@ -167,6 +283,54 @@ export default function HomePage() {
         </div>
       </section>
     </div>
+  );
+}
+
+function PromoGallery() {
+  return (
+    <section className="bg-white px-4 py-10 border-b scroll-reveal scroll-right" data-scroll-reveal>
+      <div className="max-w-7xl mx-auto">
+        <div className="flex items-end justify-between gap-4 mb-5">
+          <div>
+            <h2 className="text-2xl font-bold text-gray-800">Chương trình nổi bật</h2>
+            <p className="text-sm text-gray-500 mt-1">Các khóa học và ưu đãi đang được quan tâm</p>
+          </div>
+          <Link to="/courses" className="hidden sm:inline-flex btn-secondary text-sm">
+            Xem khóa học →
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <Link to="/courses" className="lg:col-span-2 group overflow-hidden rounded-xl border border-gray-100 shadow-sm bg-gray-100 scroll-reveal scroll-left" style={{ '--reveal-delay': '100ms' }} data-scroll-reveal>
+            <img
+              src={PROMO_IMAGES[0]}
+              alt="Ứng dụng AI"
+              className="h-full min-h-[220px] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+              loading="lazy"
+            />
+          </Link>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+            {PROMO_IMAGES.slice(1).map((image, index) => (
+              <Link
+                key={image}
+                to="/courses"
+                className="group overflow-hidden rounded-xl border border-gray-100 shadow-sm bg-gray-100 scroll-reveal scroll-right"
+                style={{ '--reveal-delay': `${index === 0 ? 200 : 300}ms` }}
+                data-scroll-reveal
+              >
+                <img
+                  src={image}
+                  alt={index === 0 ? 'DevOps CI/CD' : 'Chuyên viên đồ họa web'}
+                  className="h-[170px] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  loading="lazy"
+                />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 

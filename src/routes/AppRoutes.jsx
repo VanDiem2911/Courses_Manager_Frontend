@@ -11,6 +11,7 @@ import RegisterPage from '../pages/RegisterPage';
 import UnauthorizedPage from '../pages/UnauthorizedPage';
 import CourseListPage from '../pages/CourseListPage';
 import CourseDetailPage from '../pages/CourseDetailPage';
+import TeacherDetailPage from '../pages/TeacherDetailPage';
 
 import DashboardPage from '../pages/admin/DashboardPage';
 import CourseManagementPage from '../pages/admin/CourseManagementPage';
@@ -36,6 +37,7 @@ export default function AppRoutes() {
         <Route path="/" element={<HomePage />} />
         <Route path="/courses" element={<CourseListPage />} />
         <Route path="/courses/:id" element={<CourseDetailPage />} />
+        <Route path="/teachers/:id" element={<TeacherDetailPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/unauthorized" element={<UnauthorizedPage />} />

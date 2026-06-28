@@ -68,6 +68,7 @@ export default function CourseManagementPage() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-gray-200 text-left text-gray-500">
+                  <th className="pb-3 pr-4 font-medium">Địa điểm</th>
                   <th className="pb-3 pr-4 font-medium">Tên khóa học</th>
                   <th className="pb-3 pr-4 font-medium">Giảng viên</th>
                   <th className="pb-3 pr-4 font-medium">Học phí</th>
@@ -79,6 +80,9 @@ export default function CourseManagementPage() {
               <tbody className="divide-y divide-gray-100">
                 {courses.map((c) => (
                   <tr key={c.id} className="hover:bg-gray-50">
+                    <td className="py-3 pr-4 text-gray-600 max-w-xs">
+                      <div className="line-clamp-2">{c.location || '232 Nguyễn Thị Minh Khai'}</div>
+                    </td>
                     <td className="py-3 pr-4 font-medium text-gray-800 max-w-xs">
                       <div className="line-clamp-2">{c.name}</div>
                     </td>

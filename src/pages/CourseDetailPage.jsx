@@ -106,6 +106,10 @@ export default function CourseDetailPage() {
               <span>🕐</span>
               <span>Lịch học: {course.schedule || 'Thứ 2 - 4 - 6, 18:00 - 20:00'}</span>
             </div>
+            <div className="bg-white text-gray-700 border border-[#EAE3D2] rounded-full py-1.5 px-4 text-xs font-semibold w-fit flex items-center gap-1.5 shadow-sm">
+              <span>📍</span>
+              <span>Địa điểm học: {course.location || '232 Nguyễn Thị Minh Khai'}</span>
+            </div>
 
             {/* Gạch đầu dòng nổi bật chia thành 2 cột */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5 text-xs text-gray-600 border-t border-[#EAE3D2] pt-5">
