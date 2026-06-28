@@ -4,14 +4,14 @@ import Header from './Header';
 import Sidebar from './Sidebar';
 
 const navItems = [
-  { to: '/admin', label: 'Dashboard', icon: '📊', end: true },
-  { to: '/admin/courses', label: 'Quản lý khóa học', icon: '📚' },
-  { to: '/admin/registrations', label: 'Quản lý đăng ký', icon: '📝' },
-  { to: '/admin/students', label: 'Quản lý học viên', icon: '👤' },
-  { to: '/admin/teachers', label: 'Quản lý giảng viên', icon: '👨‍🏫' },
-  { to: '/admin/users', label: 'Quản lý người dùng', icon: '⚙️' },
-  { to: '/admin/news', label: 'Quản lý tin tức', icon: '📰' },
-  { to: '/admin/contacts', label: 'Quản lý liên hệ', icon: '✉️' },
+  { to: '/admin', label: 'Dashboard', iconSrc: '/images/dashboard.png', end: true },
+  { to: '/admin/courses', label: 'Quản lý khóa học', iconSrc: '/images/lecture.png' },
+  { to: '/admin/registrations', label: 'Quản lý đăng ký', iconSrc: '/images/edit.png' },
+  { to: '/admin/students', label: 'Quản lý học viên', iconSrc: '/images/student.png' },
+  { to: '/admin/teachers', label: 'Quản lý giảng viên', iconSrc: '/images/lecture.png' },
+  { to: '/admin/users', label: 'Quản lý người dùng', iconSrc: '/images/multiple-users-silhouette.png' },
+  { to: '/admin/news', label: 'Quản lý tin tức', iconSrc: '/images/news.png' },
+  { to: '/admin/contacts', label: 'Quản lý liên hệ', iconSrc: '/images/contact-us.png' },
 ];
 
 export default function AdminLayout() {
@@ -20,11 +20,11 @@ export default function AdminLayout() {
   return (
     <div className="min-h-screen flex flex-col bg-gray-50">
       <Header />
-      
-      {/* Mobile Sidebar Trigger Bar (Chỉ hiện trên di động < lg) */}
+
       <div className="lg:hidden bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between shadow-sm sticky top-16 z-30">
-        <span className="text-sm font-bold text-gray-700 uppercase tracking-wider flex items-center gap-1.5">
-          <span>⚙️</span> Trang quản trị
+        <span className="text-sm font-bold text-gray-700 uppercase tracking-wider flex items-center gap-2">
+          <img src="/images/dashboard.png" alt="" className="h-5 w-5 object-contain" />
+          Trang quản trị
         </span>
         <button
           onClick={() => setIsSidebarOpen(true)}
@@ -35,19 +35,15 @@ export default function AdminLayout() {
       </div>
 
       <div className="flex flex-1 relative">
-        {/* Sidebar gốc (máy tính) */}
         <Sidebar />
 
-        {/* Mobile Sidebar Drawer (Chỉ hiện khi isSidebarOpen === true trên mobile) */}
         {isSidebarOpen && (
           <div className="fixed inset-0 z-50 lg:hidden flex">
-            {/* Overlay mờ phía sau */}
             <div
               className="fixed inset-0 bg-black bg-opacity-40 transition-opacity"
               onClick={() => setIsSidebarOpen(false)}
             ></div>
 
-            {/* Khối Sidebar Drawer trượt ra */}
             <aside className="relative w-64 bg-white min-h-screen shadow-xl flex flex-col z-10 border-r">
               <div className="p-5 flex justify-between items-center border-b">
                 <span className="text-xs font-extrabold text-gray-400 uppercase tracking-widest">Menu quản trị</span>
@@ -55,7 +51,7 @@ export default function AdminLayout() {
                   onClick={() => setIsSidebarOpen(false)}
                   className="text-gray-500 hover:text-red-500 font-bold text-lg p-1"
                 >
-                  ✕
+                  ×
                 </button>
               </div>
 
@@ -75,7 +71,7 @@ export default function AdminLayout() {
                         }`
                       }
                     >
-                      <span>{item.icon}</span>
+                      <img src={item.iconSrc} alt="" className="h-5 w-5 object-contain shrink-0" />
                       {item.label}
                     </NavLink>
                   ))}
@@ -85,7 +81,6 @@ export default function AdminLayout() {
           </div>
         )}
 
-        {/* Nội dung chính */}
         <main className="flex-1 p-4 sm:p-6 overflow-auto">
           <Outlet />
         </main>

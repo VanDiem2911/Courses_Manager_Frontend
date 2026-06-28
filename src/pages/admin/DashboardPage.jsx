@@ -17,13 +17,13 @@ export default function DashboardPage() {
       studentApi.getAll(),
       registrationApi.getAll(),
       userApi.getAll(),
-    ]).then(([c, t, s, r, u]) => {
+    ]).then(([courses, teachers, students, registrations, users]) => {
       setStats({
-        courses: c.data.data?.length || 0,
-        teachers: t.data.data?.length || 0,
-        students: s.data.data?.length || 0,
-        registrations: r.data.data?.length || 0,
-        users: u.data.data?.length || 0,
+        courses: courses.data.data?.length || 0,
+        teachers: teachers.data.data?.length || 0,
+        students: students.data.data?.length || 0,
+        registrations: registrations.data.data?.length || 0,
+        users: users.data.data?.length || 0,
       });
     }).finally(() => setLoading(false));
   }, []);
@@ -31,24 +31,24 @@ export default function DashboardPage() {
   if (loading) return <Loading />;
 
   const cards = [
-    { label: 'Khóa học', value: stats.courses, icon: '📚', color: 'bg-blue-50 text-blue-600' },
-    { label: 'Giảng viên', value: stats.teachers, icon: '👨‍🏫', color: 'bg-purple-50 text-purple-600' },
-    { label: 'Học viên', value: stats.students, icon: '👤', color: 'bg-green-50 text-green-600' },
-    { label: 'Lượt đăng ký', value: stats.registrations, icon: '📝', color: 'bg-orange-50 text-orange-600' },
-    { label: 'Người dùng', value: stats.users, icon: '⚙️', color: 'bg-gray-50 text-gray-600' },
+    { label: 'Khóa học', value: stats.courses, iconSrc: '/images/lecture.png', color: 'bg-blue-50' },
+    { label: 'Giảng viên', value: stats.teachers, iconSrc: '/images/dashboard.png', color: 'bg-purple-50' },
+    { label: 'Học viên', value: stats.students, iconSrc: '/images/student.png', color: 'bg-green-50' },
+    { label: 'Lượt đăng ký', value: stats.registrations, iconSrc: '/images/edit.png', color: 'bg-orange-50' },
+    { label: 'Người dùng', value: stats.users, iconSrc: '/images/multiple-users-silhouette.png', color: 'bg-gray-50' },
   ];
 
   return (
     <div>
       <h1 className="text-2xl font-bold text-gray-800 mb-6">Dashboard</h1>
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
-        {cards.map((c) => (
-          <div key={c.label} className="card">
-            <div className={`w-10 h-10 rounded-lg ${c.color} flex items-center justify-center text-xl mb-3`}>
-              {c.icon}
+        {cards.map((card) => (
+          <div key={card.label} className="card">
+            <div className={`w-11 h-11 rounded-lg ${card.color} flex items-center justify-center mb-3`}>
+              <img src={card.iconSrc} alt="" className="h-6 w-6 object-contain" />
             </div>
-            <div className="text-2xl font-bold text-gray-800">{c.value}</div>
-            <div className="text-sm text-gray-500">{c.label}</div>
+            <div className="text-2xl font-bold text-gray-800">{card.value}</div>
+            <div className="text-sm text-gray-500">{card.label}</div>
           </div>
         ))}
       </div>

@@ -4,6 +4,8 @@ import newsApi from '../api/newsApi';
 import Loading from '../components/common/Loading';
 import { formatDate } from '../utils/formatDate';
 
+const DEFAULT_NEWS_IMAGE = 'https://images.unsplash.com/photo-1495020689067-958852a7765e?w=1200&auto=format&fit=crop&q=75';
+
 export default function NewsDetailPage() {
   const { id } = useParams();
   const [news, setNews] = useState(null);
@@ -26,22 +28,30 @@ export default function NewsDetailPage() {
         </Link>
       </div>
 
-      <div className="card">
-        <h1 className="text-2xl md:text-3xl font-bold text-gray-800 mb-3">{news.title}</h1>
-        
-        <div className="flex gap-4 items-center text-xs text-gray-500 border-b pb-4 mb-6">
-          <span className="flex items-center gap-1">✍️ Tác giả: <strong>{news.author}</strong></span>
-          <span>📅 Đăng ngày: {formatDate(news.createdAt)}</span>
-        </div>
+      <article className="card overflow-hidden p-0">
+        <img
+          src={news.imageUrl || DEFAULT_NEWS_IMAGE}
+          alt={news.title}
+          className="h-72 w-full object-cover"
+        />
 
-        <p className="text-gray-700 text-sm italic font-medium bg-gray-50 p-4 rounded-lg mb-6 border-l-4 border-primary">
-          {news.summary}
-        </p>
+        <div className="p-6">
+          <h1 className="text-2xl md:text-3xl font-bold text-gray-800 mb-3">{news.title}</h1>
 
-        <div className="text-gray-700 text-sm leading-relaxed whitespace-pre-line">
-          {news.content}
+          <div className="flex flex-wrap gap-4 items-center text-xs text-gray-500 border-b pb-4 mb-6">
+            <span className="flex items-center gap-1">✍️ Tác giả: <strong>{news.author}</strong></span>
+            <span>📅 Đăng ngày: {formatDate(news.createdAt)}</span>
+          </div>
+
+          <p className="text-gray-700 text-sm italic font-medium bg-gray-50 p-4 rounded-lg mb-6 border-l-4 border-primary">
+            {news.summary}
+          </p>
+
+          <div className="text-gray-700 text-sm leading-relaxed whitespace-pre-line">
+            {news.content}
+          </div>
         </div>
-      </div>
+      </article>
     </div>
   );
 }

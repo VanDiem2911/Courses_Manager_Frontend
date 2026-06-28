@@ -67,6 +67,7 @@ export default function NewsManagementPage() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-gray-200 text-left text-gray-500">
+                  <th className="pb-3 pr-4 font-medium">Ảnh</th>
                   <th className="pb-3 pr-4 font-medium">Tiêu đề</th>
                   <th className="pb-3 pr-4 font-medium">Tác giả</th>
                   <th className="pb-3 pr-4 font-medium">Ngày đăng</th>
@@ -76,6 +77,13 @@ export default function NewsManagementPage() {
               <tbody className="divide-y divide-gray-100">
                 {news.map((item) => (
                   <tr key={item.id} className="hover:bg-gray-50">
+                    <td className="py-3 pr-4">
+                      {item.imageUrl ? (
+                        <img src={item.imageUrl} alt={item.title} className="h-12 w-20 rounded-md object-cover border" />
+                      ) : (
+                        <div className="h-12 w-20 rounded-md bg-gray-100 border text-[10px] text-gray-400 flex items-center justify-center">Chưa có ảnh</div>
+                      )}
+                    </td>
                     <td className="py-3 pr-4 font-medium text-gray-800 max-w-md">
                       <div className="line-clamp-2">{item.title}</div>
                     </td>

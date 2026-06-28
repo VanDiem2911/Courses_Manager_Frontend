@@ -1,14 +1,18 @@
 import { useState } from 'react';
+import axios from 'axios';
+import { toast } from 'react-hot-toast';
 
 export default function NewsForm({ initialData, onSubmit, onCancel }) {
   const [form, setForm] = useState({
     title: '',
     summary: '',
     content: '',
+    imageUrl: '',
     author: '',
     ...initialData,
   });
   const [errors, setErrors] = useState({});
+  const [uploading, setUploading] = useState(false);
 
   const validate = () => {
     const errs = {};
@@ -29,8 +33,46 @@ export default function NewsForm({ initialData, onSubmit, onCancel }) {
   };
 
   const set = (field) => (e) => {
-    setForm((f) => ({ ...f, [field]: e.target.value }));
-    setErrors((errs) => ({ ...errs, [field]: undefined }));
+    setForm((current) => ({ ...current, [field]: e.target.value }));
+    setErrors((current) => ({ ...current, [field]: undefined }));
+  };
+
+  const handleImageUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      toast.error('Vui lòng chỉ chọn tệp hình ảnh');
+      return;
+    }
+
+    setUploading(true);
+    const formData = new FormData();
+    formData.append('file', file);
+
+    const cloudName = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME || 'dxz4b8zsp';
+    const uploadPreset = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET || 'ml_default';
+    const folder = import.meta.env.VITE_CLOUDINARY_FOLDER || '';
+
+    formData.append('upload_preset', uploadPreset);
+    if (folder) {
+      formData.append('folder', folder);
+    }
+
+    try {
+      const res = await axios.post(
+        `https://api.cloudinary.com/v1_1/${cloudName}/image/upload`,
+        formData
+      );
+      setForm((current) => ({ ...current, imageUrl: res.data.secure_url }));
+      toast.success('Tải ảnh tin tức lên Cloudinary thành công!');
+    } catch (err) {
+      console.error(err);
+      toast.error('Tải ảnh thất bại. Vui lòng thử lại.');
+    } finally {
+      setUploading(false);
+      e.target.value = '';
+    }
   };
 
   return (
@@ -44,6 +86,33 @@ export default function NewsForm({ initialData, onSubmit, onCancel }) {
           placeholder="Nhập tiêu đề tin tức"
         />
         {errors.title && <p className="text-red-500 text-xs mt-1">{errors.title}</p>}
+      </div>
+
+      <div>
+        <label className="label">Ảnh tin tức</label>
+        <input
+          className="input-field"
+          value={form.imageUrl || ''}
+          onChange={set('imageUrl')}
+          placeholder="Dán URL ảnh hoặc tải ảnh lên Cloudinary"
+        />
+        <label className={`mt-2 inline-flex btn-secondary text-sm ${uploading ? 'opacity-60 cursor-wait' : 'cursor-pointer'}`}>
+          {uploading ? 'Đang tải ảnh...' : 'Chọn ảnh tải lên Cloudinary'}
+          <input
+            type="file"
+            accept="image/*"
+            className="hidden"
+            onChange={handleImageUpload}
+            disabled={uploading}
+          />
+        </label>
+        {form.imageUrl && (
+          <img
+            src={form.imageUrl}
+            alt="Ảnh tin tức"
+            className="mt-3 h-40 w-full rounded-lg object-cover border"
+          />
+        )}
       </div>
 
       <div>
