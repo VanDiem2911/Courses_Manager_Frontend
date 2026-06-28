@@ -169,7 +169,7 @@ export default function CourseDetailPage() {
               <img
                 src={(course.images && course.images.length > 0 ? course.images : DEFAULT_IMAGES)[activeImgIndex] || DEFAULT_IMAGES[0]}
                 alt={course.name}
-                className="w-full h-full object-cover select-none"
+                className="w-full h-full object-cover select-none hover:scale-105 transition-transform duration-300"
               />
             </div>
 
@@ -179,7 +179,7 @@ export default function CourseDetailPage() {
                 <button
                   key={idx}
                   onClick={() => setActiveImgIndex(idx)}
-                  className={`w-12 h-12 rounded-lg overflow-hidden border-2 transition-all shrink-0 ${
+                  className={`w-12 h-12 rounded-lg overflow-hidden border-2 transition-all shrink-0 hover:scale-110 active:scale-95 ${
                     activeImgIndex === idx
                       ? 'border-primary scale-105 shadow-sm'
                       : 'border-gray-200 hover:border-gray-400'

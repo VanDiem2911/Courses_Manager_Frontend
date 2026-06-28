@@ -68,10 +68,10 @@ export default function CourseSearch({ onSearch }) {
           </select>
         </div>
 
-        {/* Lọc trạng thái + Nút Reset */}
-        <div className="flex gap-2">
+        {/* Lọc trạng thái */}
+        <div>
           <select
-            className="flex-1 border border-gray-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all bg-white"
+            className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all bg-white"
             value={status}
             onChange={(e) => setStatus(e.target.value)}
           >
@@ -80,20 +80,23 @@ export default function CourseSearch({ onSearch }) {
               <option key={k} value={k}>{v}</option>
             ))}
           </select>
-          
-          {(keyword || teacherId || status) && (
-            <button
-              type="button"
-              onClick={handleReset}
-              className="px-3.5 py-2 border border-gray-300 text-gray-500 hover:text-primary hover:border-primary rounded-xl text-sm font-semibold transition-colors bg-gray-50 shrink-0"
-              title="Xóa bộ lọc"
-            >
-              Làm mới
-            </button>
-          )}
         </div>
 
       </div>
+
+      {/* Hàng nút Reset (Làm mới) riêng biệt khi có bộ lọc hoạt động */}
+      {(keyword || teacherId || status) && (
+        <div className="flex justify-end pt-3 mt-3 border-t border-gray-100">
+          <button
+            type="button"
+            onClick={handleReset}
+            className="w-full sm:w-auto px-4 py-2 border border-red-200 text-primary hover:bg-red-50 rounded-xl text-xs font-bold transition-all shadow-sm flex items-center justify-center gap-1.5 hover:scale-[1.02] active:scale-95"
+          >
+            <span>🔄</span> Xóa bộ lọc / Làm mới
+          </button>
+        </div>
+      )}
+
     </div>
   );
 }

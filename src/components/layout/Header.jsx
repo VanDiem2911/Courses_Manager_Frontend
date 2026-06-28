@@ -29,22 +29,22 @@ export default function Header() {
 
           {/* Navigation Menu (Màn hình máy tính: hiện, di động: ẩn) */}
           <nav className="hidden md:flex items-center gap-6">
-            <Link to="/" className="text-gray-600 hover:text-primary transition-colors font-medium text-sm">Trang chủ</Link>
-            <Link to="/courses" className="text-gray-600 hover:text-primary transition-colors font-medium text-sm">Khóa học</Link>
-            <Link to="/news" className="text-gray-600 hover:text-primary transition-colors font-medium text-sm">Tin tức</Link>
-            <Link to="/contact" className="text-gray-600 hover:text-primary transition-colors font-medium text-sm">Liên hệ</Link>
+            <Link to="/" className="nav-link-custom">Trang chủ</Link>
+            <Link to="/courses" className="nav-link-custom">Khóa học</Link>
+            <Link to="/news" className="nav-link-custom">Tin tức</Link>
+            <Link to="/contact" className="nav-link-custom">Liên hệ</Link>
             {user?.role === ROLES.STUDENT && (
-              <Link to="/student/my-courses" className="text-gray-600 hover:text-primary transition-colors font-medium text-sm">
+              <Link to="/student/my-courses" className="nav-link-custom">
                 Khóa học của tôi
               </Link>
             )}
             {user?.role === ROLES.TEACHER && (
-              <Link to="/teacher/my-courses" className="text-gray-600 hover:text-primary transition-colors font-medium text-sm">
+              <Link to="/teacher/my-courses" className="nav-link-custom">
                 Khóa học tôi dạy
               </Link>
             )}
             {user?.role === ROLES.ADMIN && (
-              <Link to="/admin" className="text-gray-600 hover:text-primary transition-colors font-medium text-sm">
+              <Link to="/admin" className="nav-link-custom">
                 Quản trị
               </Link>
             )}

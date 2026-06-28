@@ -1,17 +1,27 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import courseApi from '../api/courseApi';
+import newsApi from '../api/newsApi';
 import CourseCard from '../components/courses/CourseCard';
+import NewsCard from '../components/news/NewsCard';
 import Loading from '../components/common/Loading';
 
 export default function HomePage() {
   const [courses, setCourses] = useState([]);
+  const [news, setNews] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    courseApi.getAll()
-      .then((res) => setCourses((res.data.data || []).slice(0, 4)))
-      .finally(() => setLoading(false));
+    setLoading(true);
+    Promise.all([
+      courseApi.getAll(),
+      newsApi.getAll()
+    ]).then(([courseRes, newsRes]) => {
+      setCourses((courseRes.data.data || []).slice(0, 4));
+      setNews((newsRes.data.data || []).slice(0, 3));
+    }).catch((err) => {
+      console.error("Lỗi khi tải dữ liệu trang chủ", err);
+    }).finally(() => setLoading(false));
   }, []);
 
   return (
@@ -43,22 +53,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Stats */}
-      <section className="bg-white py-10 border-b">
-        <div className="max-w-5xl mx-auto px-4 grid grid-cols-3 gap-6 text-center">
-          {[
-            { icon: '📚', value: '50+', label: 'Khóa học' },
-            { icon: '👨‍🏫', value: '20+', label: 'Giảng viên' },
-            { icon: '🎓', value: '500+', label: 'Học viên' },
-          ].map((s) => (
-            <div key={s.label}>
-              <div className="text-3xl mb-1">{s.icon}</div>
-              <div className="text-2xl font-bold text-primary">{s.value}</div>
-              <div className="text-sm text-gray-500">{s.label}</div>
-            </div>
-          ))}
-        </div>
-      </section>
 
       {/* About Us Section */}
       <section className="py-16 px-4 bg-gray-50 border-t border-b">
@@ -133,6 +127,31 @@ export default function HomePage() {
             <div className="grid grid-cols-1 gap-8">
               {courses.map((course, index) => (
                 <CourseCard key={course.id} course={course} index={index} />
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Latest News */}
+      <section className="py-14 px-4 bg-white border-t">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex justify-between items-center mb-8">
+            <div>
+              <h2 className="text-2xl font-bold text-gray-800">Tin tức mới nhất</h2>
+              <p className="text-gray-500 text-sm mt-1">Cập nhật tin tức công nghệ và sự kiện nổi bật của DUDI software</p>
+            </div>
+            <Link to="/news" className="btn-secondary text-sm">Xem tất cả tin tức →</Link>
+          </div>
+
+          {loading ? (
+            <Loading />
+          ) : news.length === 0 ? (
+            <div className="text-center py-8 text-gray-400 text-sm">Chưa có tin tức nào mới nhất.</div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {news.map((item) => (
+                <NewsCard key={item.id} item={item} />
               ))}
             </div>
           )}
