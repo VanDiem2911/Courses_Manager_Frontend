@@ -138,17 +138,17 @@ export default function HomePage() {
 
               <div className="space-y-4">
                 <AboutItem
-                  icon="💡"
+                  iconSrc="/images/lecture.png"
                   title="Học thực chiến cùng chuyên gia"
                   desc="Học trực tiếp cùng đội ngũ Mentor là các Senior Developer, Tech Lead nhiều năm kinh nghiệm thực chiến dự án lớn."
                 />
                 <AboutItem
-                  icon="🎯"
+                  iconSrc="/images/curriculum.png"
                   title="Lộ trình học tối ưu & Tinh gọn"
                   desc="Giáo trình tập trung 100% vào kỹ năng làm việc thực tế, nói không với lý thuyết suông, thực hành dự án thực tế chiếm 80%."
                 />
                 <AboutItem
-                  icon="🤝"
+                  iconSrc="/images/multiple-users-silhouette.png"
                   title="Hỗ trợ & Kết nối việc làm"
                   desc="Được hỗ trợ fix bug 24/7, định hướng viết CV chuyên nghiệp và giới thiệu thực tập, việc làm tại các đối tác lớn."
                 />
@@ -334,10 +334,12 @@ function PromoGallery() {
   );
 }
 
-function AboutItem({ icon, title, desc }) {
+function AboutItem({ icon, iconSrc, title, desc }) {
   return (
     <div className="flex gap-4 items-start">
-      <div className="w-10 h-10 bg-red-50 text-xl flex items-center justify-center rounded-xl shrink-0">{icon}</div>
+      <div className="w-10 h-10 bg-red-50 flex items-center justify-center rounded-xl shrink-0">
+        {iconSrc ? <img src={iconSrc} alt="" className="h-5 w-5 object-contain" /> : icon}
+      </div>
       <div>
         <h4 className="font-bold text-gray-800 text-sm">{title}</h4>
         <p className="text-xs text-gray-500 mt-1 leading-relaxed">{desc}</p>

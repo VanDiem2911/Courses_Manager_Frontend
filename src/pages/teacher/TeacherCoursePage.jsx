@@ -78,7 +78,7 @@ export default function TeacherCoursePage() {
           <div className="card">
             <h2 className="font-semibold text-gray-700 mb-4">Danh sách khóa học</h2>
             {loading ? <Loading /> : courses.length === 0 ? (
-              <EmptyState message="Chưa có khóa học nào" icon="📚" />
+              <EmptyState message="Chưa có khóa học nào" iconSrc="/images/curriculum.png" />
             ) : (
               <div className="space-y-2">
                 {courses.map((c) => (
@@ -122,7 +122,7 @@ export default function TeacherCoursePage() {
                       onClick={exportToCSV}
                       className="btn-primary text-xs px-3 py-1.5 flex items-center gap-1.5 shadow-sm rounded-lg"
                     >
-                      <span>📥</span>
+                      <img src="/images/edit.png" alt="" className="h-3.5 w-3.5 object-contain" />
                       <span>Xuất file CSV</span>
                     </button>
                   )}

@@ -67,7 +67,7 @@ export default function StudentManagementPage() {
       <form onSubmit={handleSearch} className="card mb-4 flex gap-3">
         <input
           className="input-field flex-1"
-          placeholder="🔍 Tìm tên, email, số điện thoại..."
+          placeholder="Tìm tên, email, số điện thoại..."
           value={keyword}
           onChange={(e) => setKeyword(e.target.value)}
         />

@@ -2,7 +2,7 @@ import { formatDate } from '../../utils/formatDate';
 import EmptyState from '../common/EmptyState';
 
 export default function StudentTable({ students, onEdit, onDelete }) {
-  if (!students?.length) return <EmptyState message="Không có học viên nào" icon="👤" />;
+  if (!students?.length) return <EmptyState message="Không có học viên nào" iconSrc="/images/student.png" />;
 
   return (
     <div className="overflow-x-auto">

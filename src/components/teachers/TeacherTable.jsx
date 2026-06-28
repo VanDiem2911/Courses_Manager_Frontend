@@ -1,7 +1,7 @@
 import EmptyState from '../common/EmptyState';
 
 export default function TeacherTable({ teachers, onEdit, onDelete }) {
-  if (!teachers?.length) return <EmptyState message="Không có giảng viên nào" icon="👨‍🏫" />;
+  if (!teachers?.length) return <EmptyState message="Không có giảng viên nào" iconSrc="/images/lecture.png" />;
 
   return (
     <div className="overflow-x-auto">

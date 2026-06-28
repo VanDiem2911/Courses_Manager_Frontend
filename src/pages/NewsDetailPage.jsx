@@ -39,8 +39,14 @@ export default function NewsDetailPage() {
           <h1 className="text-2xl md:text-3xl font-bold text-gray-800 mb-3">{news.title}</h1>
 
           <div className="flex flex-wrap gap-4 items-center text-xs text-gray-500 border-b pb-4 mb-6">
-            <span className="flex items-center gap-1">✍️ Tác giả: <strong>{news.author}</strong></span>
-            <span>📅 Đăng ngày: {formatDate(news.createdAt)}</span>
+            <span className="flex items-center gap-1">
+              <img src="/images/edit (1).png" alt="" className="h-3.5 w-3.5 object-contain" />
+              Tác giả: <strong>{news.author}</strong>
+            </span>
+            <span className="flex items-center gap-1">
+              <img src="/images/calendar.png" alt="" className="h-3.5 w-3.5 object-contain" />
+              Đăng ngày: {formatDate(news.createdAt)}
+            </span>
           </div>
 
           <p className="text-gray-700 text-sm italic font-medium bg-gray-50 p-4 rounded-lg mb-6 border-l-4 border-primary">

@@ -26,11 +26,12 @@ export default function NewsCard({ item }) {
 
         <div className="border-t pt-3 mt-2 flex justify-between items-center text-xs text-gray-500">
           <div className="flex items-center gap-1">
-            <span>✍️</span>
+            <img src="/images/edit (1).png" alt="" className="h-3.5 w-3.5 object-contain" />
             <span className="font-medium text-gray-700">{item.author}</span>
           </div>
-          <div>
-            <span>📅 {formatDate(item.createdAt)}</span>
+          <div className="flex items-center gap-1">
+            <img src="/images/calendar.png" alt="" className="h-3.5 w-3.5 object-contain" />
+            <span>{formatDate(item.createdAt)}</span>
           </div>
         </div>
 

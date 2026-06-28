@@ -24,7 +24,7 @@ export default function NewsListPage() {
       {loading ? (
         <Loading />
       ) : news.length === 0 ? (
-        <EmptyState message="Hiện tại chưa có tin tức nào" icon="📰" />
+        <EmptyState message="Hiện tại chưa có tin tức nào" iconSrc="/images/news.png" />
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {news.map((item) => (

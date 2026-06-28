@@ -15,11 +15,10 @@ export default function ContactPage() {
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
 
-  // Tự động điền thông tin nếu đã đăng nhập
   useEffect(() => {
     if (user) {
-      setForm((f) => ({
-        ...f,
+      setForm((current) => ({
+        ...current,
         fullName: user.fullName || '',
         email: user.email || '',
         phone: user.phone || '',
@@ -50,8 +49,8 @@ export default function ContactPage() {
     try {
       await contactApi.send(form);
       toast.success('Gửi liên hệ thành công! Chúng tôi sẽ phản hồi sớm nhất.');
-      setForm((f) => ({
-        ...f,
+      setForm((current) => ({
+        ...current,
         subject: '',
         message: '',
       }));
@@ -64,8 +63,8 @@ export default function ContactPage() {
   };
 
   const set = (field) => (e) => {
-    setForm((f) => ({ ...f, [field]: e.target.value }));
-    setErrors((errs) => ({ ...errs, [field]: undefined }));
+    setForm((current) => ({ ...current, [field]: e.target.value }));
+    setErrors((current) => ({ ...current, [field]: undefined }));
   };
 
   return (
@@ -76,21 +75,20 @@ export default function ContactPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-        {/* Cột trái: Thông tin liên hệ (2/5) */}
         <div className="lg:col-span-2 space-y-6">
           <div className="card">
             <h2 className="text-lg font-bold text-gray-800 mb-4 border-b pb-2">Thông tin liên hệ</h2>
             <div className="space-y-4">
-              <ContactInfoRow icon="🏢" title="Trụ sở chính" value="232 Nguyễn Thị Minh Khai, Quận 3, TP. Hồ Chí Minh" />
-              <ContactInfoRow icon="📞" title="Hotline hỗ trợ" value="024.7300.8888" />
-              <ContactInfoRow icon="✉️" title="Email liên hệ" value="support@tn.edu.vn" />
-              <ContactInfoRow icon="🕒" title="Giờ làm việc" value="Thứ 2 - Thứ 7: 8:00 - 17:30" />
+              <ContactInfoRow iconSrc="/images/office.png" title="Trụ sở chính" value="65 Nguyễn Bảo, Phường Vũng Tàu, Thành phố Hồ Chí Minh" />
+              <ContactInfoRow iconSrc="/images/telephone-handle-silhouette.png" title="Hotline hỗ trợ" value="0869153761" />
+              <ContactInfoRow iconSrc="/images/mail.png" title="Email liên hệ" value="thanhnq021000@tvu-onschool.edu.vn" />
+              <ContactInfoRow iconSrc="/images/time.png" title="Giờ làm việc" value="8h00 - 17h00" />
             </div>
           </div>
 
           <div className="card p-0 overflow-hidden h-64 border rounded-xl shadow-sm">
             <iframe
-              src="https://maps.google.com/maps?q=232%20Nguy%E1%BB%85n%20Th%E1%BB%8B%20Minh%20Khai,%20Qu%E1%BA%ADn%203,%20H%E1%BB%93%20Ch%C3%AD%20Minh&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              src="https://maps.google.com/maps?q=65%20Nguy%E1%BB%85n%20B%E1%BA%A3o,%20Ph%C6%B0%E1%BB%9Dng%20V%C5%A9ng%20T%C3%A0u,%20Th%C3%A0nh%20ph%E1%BB%91%20H%E1%BB%93%20Ch%C3%AD%20Minh&t=&z=16&ie=UTF8&iwloc=&output=embed"
               width="100%"
               height="100%"
               style={{ border: 0 }}
@@ -102,11 +100,10 @@ export default function ContactPage() {
           </div>
         </div>
 
-        {/* Cột phải: Form liên hệ (3/5) */}
         <div className="lg:col-span-3">
           <div className="card">
             <h2 className="text-lg font-bold text-gray-800 mb-6 border-b pb-2">Gửi tin nhắn cho chúng tôi</h2>
-            
+
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
@@ -183,10 +180,10 @@ export default function ContactPage() {
   );
 }
 
-function ContactInfoRow({ icon, title, value }) {
+function ContactInfoRow({ iconSrc, title, value }) {
   return (
     <div className="flex gap-3 items-start text-sm">
-      <div className="text-base">{icon}</div>
+      <img src={iconSrc} alt="" className="mt-0.5 h-5 w-5 object-contain shrink-0" />
       <div>
         <h4 className="font-semibold text-gray-700">{title}</h4>
         <p className="text-gray-600 mt-0.5">{value}</p>

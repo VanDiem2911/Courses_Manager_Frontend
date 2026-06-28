@@ -53,7 +53,7 @@ export default function ContactManagementPage() {
 
       <div className="card">
         {loading ? <Loading /> : contacts.length === 0 ? (
-          <EmptyState message="Chưa nhận được tin nhắn liên hệ nào" icon="✉️" />
+          <EmptyState message="Chưa nhận được tin nhắn liên hệ nào" iconSrc="/images/mail.png" />
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
@@ -73,7 +73,10 @@ export default function ContactManagementPage() {
                     <td className="py-3 pr-4 font-medium text-gray-800">{item.fullName}</td>
                     <td className="py-3 pr-4 text-xs">
                       <div>📧 {item.email}</div>
-                      <div className="mt-0.5">📞 {item.phone}</div>
+                      <div className="mt-0.5 flex items-center gap-1">
+                        <img src="/images/telephone-handle-silhouette.png" alt="" className="h-3 w-3 object-contain" />
+                        {item.phone}
+                      </div>
                     </td>
                     <td className="py-3 pr-4 max-w-xs truncate">{item.subject}</td>
                     <td className="py-3 pr-4 text-gray-500">{formatDateTime(item.createdAt)}</td>

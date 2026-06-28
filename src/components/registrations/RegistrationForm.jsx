@@ -49,12 +49,15 @@ export default function RegistrationForm({ course, onSubmit, onCancel }) {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div className="bg-primary-light rounded-lg p-3 mb-2">
-        <p className="text-sm text-primary font-medium">📚 {course.name}</p>
+        <p className="text-sm text-primary font-medium flex items-center gap-2">
+          <img src="/images/curriculum.png" alt="" className="h-4 w-4 object-contain" />
+          {course.name}
+        </p>
       </div>
 
       {prefilled && (
         <div className="flex items-center gap-2 bg-green-50 border border-green-200 rounded-lg px-3 py-2 text-xs text-green-700">
-          <span>✅</span>
+          <img src="/images/student.png" alt="" className="h-4 w-4 object-contain" />
           <span>Đã tự động điền thông tin từ tài khoản của bạn.</span>
         </div>
       )}

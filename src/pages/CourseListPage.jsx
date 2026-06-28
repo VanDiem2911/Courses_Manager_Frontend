@@ -35,7 +35,7 @@ export default function CourseListPage() {
       {loading ? (
         <Loading />
       ) : courses.length === 0 ? (
-        <EmptyState message="Không tìm thấy khóa học nào" icon="📚" />
+        <EmptyState message="Không tìm thấy khóa học nào" iconSrc="/images/curriculum.png" />
       ) : (
         <div className="grid grid-cols-1 gap-8">
           {courses.map((course, index) => (

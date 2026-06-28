@@ -1,7 +1,7 @@
 import EmptyState from '../common/EmptyState';
 
 export default function UserTable({ users, onEdit, onDelete, onToggle }) {
-  if (!users?.length) return <EmptyState message="Không có người dùng nào" icon="⚙️" />;
+  if (!users?.length) return <EmptyState message="Không có người dùng nào" iconSrc="/images/multiple-users-silhouette.png" />;
 
   return (
     <div className="overflow-x-auto">

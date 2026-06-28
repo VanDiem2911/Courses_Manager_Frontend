@@ -117,7 +117,7 @@ export default function LoginPage() {
               onClick={() => handleQuickLogin('student')}
               className="text-xs py-2 px-1 border border-gray-200 hover:border-primary hover:bg-red-50/20 text-gray-600 hover:text-primary rounded-xl font-bold transition-all hover:scale-105 active:scale-95 flex flex-col items-center justify-center gap-1 shadow-sm cursor-pointer"
             >
-              <span className="text-sm">🎓</span>
+              <img src="/images/student.png" alt="" className="h-5 w-5 object-contain" />
               <span>Học viên</span>
             </button>
             <button
@@ -125,7 +125,7 @@ export default function LoginPage() {
               onClick={() => handleQuickLogin('teacher')}
               className="text-xs py-2 px-1 border border-gray-200 hover:border-primary hover:bg-red-50/20 text-gray-600 hover:text-primary rounded-xl font-bold transition-all hover:scale-105 active:scale-95 flex flex-col items-center justify-center gap-1 shadow-sm cursor-pointer"
             >
-              <span className="text-sm">👨‍🏫</span>
+              <img src="/images/lecture.png" alt="" className="h-5 w-5 object-contain" />
               <span>Giảng viên</span>
             </button>
             <button
@@ -133,7 +133,7 @@ export default function LoginPage() {
               onClick={() => handleQuickLogin('admin')}
               className="text-xs py-2 px-1 border border-gray-200 hover:border-primary hover:bg-red-50/20 text-gray-600 hover:text-primary rounded-xl font-bold transition-all hover:scale-105 active:scale-95 flex flex-col items-center justify-center gap-1 shadow-sm cursor-pointer"
             >
-              <span className="text-sm">⚙️</span>
+              <img src="/images/administrator.png" alt="" className="h-5 w-5 object-contain" />
               <span>Admin</span>
             </button>
           </div>

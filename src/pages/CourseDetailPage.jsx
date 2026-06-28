@@ -83,7 +83,7 @@ export default function CourseDetailPage() {
             <div className="space-y-2">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 bg-white border rounded-xl flex items-center justify-center shadow-sm shrink-0">
-                  <span className="text-primary font-bold text-lg">🌐</span>
+                  <img src="/images/curriculum.png" alt="" className="h-6 w-6 object-contain" />
                 </div>
                 <div>
                   <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-800 tracking-tight leading-tight">
@@ -103,12 +103,12 @@ export default function CourseDetailPage() {
 
             {/* Pill Badge nổi bật chứa Lịch học */}
             <div className="bg-red-50 text-primary border border-red-100 rounded-full py-1.5 px-4 text-xs font-semibold w-fit flex items-center gap-1.5 shadow-sm">
-              <span>🕐</span>
+              <img src="/images/time.png" alt="" className="h-4 w-4 object-contain" />
               <span>Lịch học: {course.schedule || 'Thứ 2 - 4 - 6, 18:00 - 20:00'}</span>
             </div>
             <div className="bg-white text-gray-700 border border-[#EAE3D2] rounded-full py-1.5 px-4 text-xs font-semibold w-fit flex items-center gap-1.5 shadow-sm">
-              <span>📍</span>
-              <span>Địa điểm học: {course.location || '232 Nguyễn Thị Minh Khai'}</span>
+              <img src="/images/pin.png" alt="" className="h-4 w-4 object-contain" />
+              <span>Địa điểm học: {course.location || '65 Nguyễn Bảo, Phường Vũng Tàu, Thành phố Hồ Chí Minh'}</span>
             </div>
 
             {/* Gạch đầu dòng nổi bật chia thành 2 cột */}

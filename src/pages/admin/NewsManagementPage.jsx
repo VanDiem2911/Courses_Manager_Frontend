@@ -61,7 +61,7 @@ export default function NewsManagementPage() {
 
       <div className="card">
         {loading ? <Loading /> : news.length === 0 ? (
-          <EmptyState message="Chưa đăng tin tức nào" icon="📰" />
+          <EmptyState message="Chưa đăng tin tức nào" iconSrc="/images/news.png" />
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">

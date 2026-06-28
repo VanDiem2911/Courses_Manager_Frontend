@@ -62,7 +62,7 @@ export default function CourseManagementPage() {
 
       <div className="card">
         {loading ? <Loading /> : courses.length === 0 ? (
-          <EmptyState message="Chưa có khóa học nào" icon="📚" />
+          <EmptyState message="Chưa có khóa học nào" iconSrc="/images/curriculum.png" />
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
@@ -81,7 +81,7 @@ export default function CourseManagementPage() {
                 {courses.map((c) => (
                   <tr key={c.id} className="hover:bg-gray-50">
                     <td className="py-3 pr-4 text-gray-600 max-w-xs">
-                      <div className="line-clamp-2">{c.location || '232 Nguyễn Thị Minh Khai'}</div>
+                      <div className="line-clamp-2">{c.location || '65 Nguyễn Bảo, Phường Vũng Tàu, Thành phố Hồ Chí Minh'}</div>
                     </td>
                     <td className="py-3 pr-4 font-medium text-gray-800 max-w-xs">
                       <div className="line-clamp-2">{c.name}</div>

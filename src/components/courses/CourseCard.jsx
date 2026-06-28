@@ -16,8 +16,8 @@ const DEFAULT_IMAGES = [
 
 export default function CourseCard({ course, index = 0 }) {
   const { user } = useAuth();
-  const isEven = index % 2 === 0;
   const navigate = useNavigate();
+  const isEven = index % 2 === 0;
   const available = course.maxStudents - course.registeredCount;
 
   const handleRegister = () => {
@@ -28,79 +28,63 @@ export default function CourseCard({ course, index = 0 }) {
     navigate(`/courses/${course.id}`);
   };
 
-  // Trộn ảnh của khóa học với ảnh mặc định để đảm bảo luôn đủ 6 ảnh hiển thị grid 3x2
   const courseImages = [...(course.images || [])];
   while (courseImages.length < 6) {
     courseImages.push(DEFAULT_IMAGES[courseImages.length % DEFAULT_IMAGES.length]);
   }
   const displayImages = courseImages.slice(0, 6);
 
-  // Tách tên khóa học làm 2 dòng (dòng 1 bình thường, dòng 2 nghiêng màu đỏ) cho giống mockup
   const words = course.name.split(' ');
   const midPoint = Math.ceil(words.length / 2);
   const part1 = words.slice(0, midPoint).join(' ');
   const part2 = words.slice(midPoint).join(' ');
 
+  const details = [
+    { iconSrc: '/images/lecture.png', label: 'Giảng viên', value: course.teacherName || 'Chưa phân công' },
+    { iconSrc: '/images/time.png', label: 'Lịch học', value: course.schedule || 'Thứ 2 - 4 - 6, 18:00 - 20:00' },
+    { iconSrc: '/images/pin.png', label: 'Địa điểm', value: course.location || '65 Nguyễn Bảo, Phường Vũng Tàu, Thành phố Hồ Chí Minh' },
+    { iconSrc: '/images/calendar.png', label: 'Thời gian', value: `${formatDate(course.startDate)} - ${formatDate(course.endDate)}` },
+    { iconSrc: '/images/student.png', label: 'Sĩ số lớp', value: `Còn ${available} / ${course.maxStudents} chỗ trống` },
+  ];
+
   return (
-    <div className={`bg-white p-6 rounded-3xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow duration-300 ${isEven ? 'reveal-from-left' : 'reveal-from-right'}`}>
+    <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow duration-300">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        
-        {/* Cột Trái (6/12): Lưới 6 hình ảnh bo tròn (3x2) */}
         <div className={`lg:col-span-6 grid grid-cols-3 gap-2 shrink-0 ${isEven ? 'lg:order-first' : 'lg:order-last'}`}>
           {displayImages.map((imgUrl, idx) => (
             <div key={idx} className="aspect-square rounded-2xl overflow-hidden border border-gray-100 shadow-sm bg-gray-50">
               <img
                 src={imgUrl}
-                alt={`Grid ${idx}`}
+                alt={`Ảnh khóa học ${idx + 1}`}
                 className="w-full h-full object-cover select-none hover:scale-105 transition-transform duration-300"
               />
             </div>
           ))}
         </div>
 
-        {/* Cột Phải (6/12): Thông tin chi tiết khóa học */}
         <div className={`lg:col-span-6 space-y-5 ${isEven ? 'lg:order-last' : 'lg:order-first'}`}>
-          
-          {/* Subtitle */}
           <div className="flex items-center gap-2">
             <span className="w-6 h-0.5 bg-primary"></span>
             <span className="text-xs font-bold text-primary uppercase tracking-widest">
-              KHÓA HỌC TRUNG TÂM TN
+              Khóa học Trung Tâm TN
             </span>
             <Badge status={course.status} />
           </div>
 
-          {/* Tiêu đề (2 dòng như mockup) */}
           <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-800 leading-tight">
             {part1} <br />
             <span className="text-primary italic font-semibold">{part2}</span>
           </h3>
 
-          {/* Đặc điểm gạch đầu dòng */}
           <div className="space-y-2 text-sm text-gray-600 font-medium">
-            <div className="flex items-center gap-2.5">
-              <span className="text-primary text-base font-bold">✓</span>
-              <span>Giảng viên: <strong className="text-gray-800 font-bold">{course.teacherName || 'Chưa phân công'}</strong></span>
-            </div>
-            <div className="flex items-center gap-2.5">
-              <span className="text-primary text-base font-bold">✓</span>
-              <span>Lịch học: <strong className="text-gray-800 font-bold">{course.schedule || 'Thứ 2 - 4 - 6, 18:00 - 20:00'}</strong></span>
-            </div>
-            <div className="flex items-center gap-2.5">
-              <span className="text-primary text-base font-bold">✓</span>
-              <span>Địa điểm: <strong className="text-gray-800 font-bold">{course.location || '232 Nguyễn Thị Minh Khai'}</strong></span>
-            </div>
-            <div className="flex items-center gap-2.5">
-              <span className="text-primary text-base font-bold">✓</span>
-              <span>Thời gian: {formatDate(course.startDate)} – {formatDate(course.endDate)}</span>
-            </div>
-            <div className="flex items-center gap-2.5">
-              <span className="text-primary text-base font-bold">✓</span>
-              <span>Sĩ số lớp: Còn <strong className="text-gray-800 font-bold">{available} / {course.maxStudents}</strong> chỗ trống</span>
-            </div>
+            {details.map((detail) => (
+              <div key={detail.label} className="flex items-center gap-2.5">
+                <img src={detail.iconSrc} alt="" className="h-4 w-4 object-contain shrink-0" />
+                <span>{detail.label}: <strong className="text-gray-800 font-bold">{detail.value}</strong></span>
+              </div>
+            ))}
           </div>
 
-          {/* Học phí */}
           <div className="flex items-center gap-3 border-t pt-4">
             <span className="text-gray-400 text-sm font-semibold">Học phí</span>
             <span className="w-8 h-0.5 bg-gray-200"></span>
@@ -110,7 +94,6 @@ export default function CourseCard({ course, index = 0 }) {
             </span>
           </div>
 
-          {/* Bộ nút bấm điều hướng */}
           <div className="flex flex-wrap gap-3 pt-2">
             <Link
               to={`/courses/${course.id}`}
@@ -133,9 +116,7 @@ export default function CourseCard({ course, index = 0 }) {
               </button>
             )}
           </div>
-
         </div>
-
       </div>
     </div>
   );

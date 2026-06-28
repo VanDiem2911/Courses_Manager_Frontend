@@ -222,7 +222,7 @@ export default function CourseForm({ initialData, onSubmit, onCancel }) {
           className="input-field"
           value={form.location || ''}
           onChange={set('location')}
-          placeholder="VD: 232 Nguyễn Thị Minh Khai"
+          placeholder="VD: 65 Nguyễn Bảo, Phường Vũng Tàu, Thành phố Hồ Chí Minh"
         />
       </div>
 
@@ -251,7 +251,7 @@ export default function CourseForm({ initialData, onSubmit, onCancel }) {
                 // Dòng trống chưa upload ảnh
                 <div className="flex-1 flex items-center gap-2">
                   <label className={`btn-secondary text-[11px] py-1.5 px-3 cursor-pointer flex items-center gap-1.5 shrink-0 ${uploadingIdx === idx ? 'opacity-50 cursor-wait' : ''}`}>
-                    <span>📁</span>
+                    <img src="/images/curriculum.png" alt="" className="h-3.5 w-3.5 object-contain" />
                     <span>{uploadingIdx === idx ? 'Đang tải lên...' : 'Chọn ảnh'}</span>
                     <input
                       type="file"
