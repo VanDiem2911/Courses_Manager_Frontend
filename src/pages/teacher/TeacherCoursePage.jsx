@@ -108,7 +108,7 @@ export default function TeacherCoursePage() {
           <div className="card">
             {!selectedCourse ? (
               <div className="text-center py-12 text-gray-500">
-                <div className="text-4xl mb-3">👈</div>
+                <img src="/images/arrow.png" alt="" className="mx-auto mb-3 h-12 w-12 object-contain" />
                 <p>Chọn một khóa học để xem danh sách học viên</p>
               </div>
             ) : loadingReg ? <Loading /> : (
