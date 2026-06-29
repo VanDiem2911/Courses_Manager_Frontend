@@ -38,7 +38,26 @@ export default function ProfilePage() {
     e.preventDefault();
     const errs = {};
     if (!profileForm.fullName.trim()) errs.fullName = 'Họ tên không được rỗng';
-    if (!profileForm.phone.trim()) errs.phone = 'Số điện thoại không được rỗng';
+    
+    if (!profileForm.phone.trim()) {
+      errs.phone = 'Số điện thoại không được rỗng';
+    } else if (!/^(0[3|5|7|8|9])[0-9]{8}$/.test(profileForm.phone.trim())) {
+      errs.phone = 'Số điện thoại không đúng định dạng (10 số, bắt đầu bằng 03, 05, 07, 08, 09)';
+    }
+
+    if (profileForm.dateOfBirth) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(profileForm.dateOfBirth)) {
+        errs.dateOfBirth = 'Ngày sinh không đúng định dạng (YYYY-MM-DD)';
+      } else {
+        const dob = new Date(profileForm.dateOfBirth);
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        if (dob > today) {
+          errs.dateOfBirth = 'Ngày sinh không thể ở tương lai';
+        }
+      }
+    }
+
     if (Object.keys(errs).length > 0) {
       setErrors(errs);
       return;
@@ -181,6 +200,7 @@ export default function ProfilePage() {
                   value={profileForm.dateOfBirth}
                   onChange={handleProfileChange('dateOfBirth')}
                 />
+                {errors.dateOfBirth && <p className="text-red-500 text-xs mt-1">{errors.dateOfBirth}</p>}
               </div>
 
               <div className="flex justify-end pt-2">

@@ -22,7 +22,7 @@ export default function CourseCard({ course, index = 0 }) {
 
   const handleRegister = () => {
     if (!user) {
-      navigate('/login');
+      navigate('/login', { state: { from: `/courses/${course.id}` } });
       return;
     }
     navigate(`/courses/${course.id}`);

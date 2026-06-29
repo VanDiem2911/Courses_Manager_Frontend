@@ -143,6 +143,20 @@ export default function CourseForm({ initialData, onSubmit, onCancel }) {
     if (!form.maxStudents || Number(form.maxStudents) < 1)
       errs.maxStudents = 'Số lượng phải > 0';
     if (!form.schedule) errs.schedule = 'Vui lòng chọn lịch học';
+    
+    if (!initialData?.id) {
+      if (!form.startDate) {
+        errs.startDate = 'Vui lòng chọn ngày bắt đầu';
+      } else {
+        const sDate = new Date(form.startDate);
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        if (sDate <= today) {
+          errs.startDate = 'Ngày bắt đầu phải sau ngày hiện tại';
+        }
+      }
+    }
+
     if (form.startDate && form.endDate && form.startDate > form.endDate)
       errs.endDate = 'Ngày kết thúc phải sau ngày bắt đầu';
     return errs;
@@ -295,6 +309,7 @@ export default function CourseForm({ initialData, onSubmit, onCancel }) {
         <div>
           <label className="label">Ngày bắt đầu</label>
           <input type="date" className="input-field" value={form.startDate || ''} onChange={set('startDate')} />
+          {errors.startDate && <p className="text-red-500 text-xs mt-1">{errors.startDate}</p>}
         </div>
         <div>
           <label className="label">Ngày kết thúc</label>
@@ -305,8 +320,23 @@ export default function CourseForm({ initialData, onSubmit, onCancel }) {
 
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="label">Học phí (VNĐ) *</label>
-          <input type="number" min="0" className="input-field" value={form.tuitionFee} onChange={set('tuitionFee')} placeholder="0" />
+          <label className="label">
+            Học phí (VNĐ) *{' '}
+            {initialData?.registeredCount > 0 && (
+              <span className="text-[10px] text-red-500 font-normal block mt-0.5">
+                (Đã có học viên đăng ký, không thể sửa học phí)
+              </span>
+            )}
+          </label>
+          <input
+            type="number"
+            min="0"
+            className={`input-field ${initialData?.registeredCount > 0 ? 'bg-gray-50 text-gray-500 cursor-not-allowed' : ''}`}
+            value={form.tuitionFee}
+            onChange={set('tuitionFee')}
+            placeholder="0"
+            disabled={initialData?.registeredCount > 0}
+          />
           {errors.tuitionFee && <p className="text-red-500 text-xs mt-1">{errors.tuitionFee}</p>}
         </div>
         <div>

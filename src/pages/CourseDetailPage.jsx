@@ -36,7 +36,10 @@ export default function CourseDetailPage() {
   }, [id]);
 
   const handleRegisterClick = () => {
-    if (!user) { navigate('/login'); return; }
+    if (!user) {
+      navigate('/login', { state: { from: `/courses/${id}` } });
+      return;
+    }
     if (user.role !== ROLES.STUDENT) {
       toast.error('Chỉ học viên mới có thể đăng ký khóa học');
       return;

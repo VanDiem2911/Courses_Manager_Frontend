@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { toast } from 'react-hot-toast';
 import authApi from '../api/authApi';
 import { useAuth } from '../contexts/AuthContext';
@@ -11,6 +11,9 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const { login } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const from = location.state?.from;
 
   const validate = () => {
     const errs = {};
@@ -31,9 +34,15 @@ export default function LoginPage() {
       login(token, userData);
       toast.success('Đăng nhập thành công!');
 
-      if (userData.role === ROLES.ADMIN) navigate('/admin');
-      else if (userData.role === ROLES.TEACHER) navigate('/teacher/my-courses');
-      else navigate('/courses');
+      if (from) {
+        navigate(from);
+      } else if (userData.role === ROLES.ADMIN) {
+        navigate('/admin');
+      } else if (userData.role === ROLES.TEACHER) {
+        navigate('/teacher/my-courses');
+      } else {
+        navigate('/courses');
+      }
     } catch (err) {
       toast.error(err.response?.data?.message || 'Email hoặc mật khẩu không đúng');
     } finally {

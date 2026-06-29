@@ -16,13 +16,23 @@ export default function UserForm({ initialData, onSubmit, onCancel, isEdit }) {
   const validate = () => {
     const errs = {};
     if (!form.fullName.trim()) errs.fullName = 'Họ tên không được rỗng';
-    if (!form.email.trim()) errs.email = 'Email không được rỗng';
-    else if (!/\S+@\S+\.\S+/.test(form.email)) errs.email = 'Email không đúng định dạng';
+    
+    if (!form.email.trim()) {
+      errs.email = 'Email không được rỗng';
+    } else if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(form.email.trim())) {
+      errs.email = 'Email không đúng định dạng';
+    }
+    
     if (!isEdit && (!form.password || form.password.length < 6))
       errs.password = 'Mật khẩu phải có ít nhất 6 ký tự';
     if (isEdit && form.password && form.password.length < 6)
       errs.password = 'Mật khẩu phải có ít nhất 6 ký tự';
-    if (!form.phone.trim()) errs.phone = 'Số điện thoại không được rỗng';
+    
+    if (!form.phone.trim()) {
+      errs.phone = 'Số điện thoại không được rỗng';
+    } else if (!/^(0[3|5|7|8|9])[0-9]{8}$/.test(form.phone.trim())) {
+      errs.phone = 'Số điện thoại không đúng định dạng (10 số, bắt đầu bằng 03, 05, 07, 08, 09)';
+    }
     return errs;
   };
 
@@ -64,7 +74,12 @@ export default function UserForm({ initialData, onSubmit, onCancel, isEdit }) {
       </div>
       <div>
         <label className="label">Role</label>
-        <select className="input-field" value={form.role} onChange={set('role')}>
+        <select
+          className="input-field"
+          value={form.role}
+          onChange={set('role')}
+          disabled={isEdit && initialData?.role === ROLES.ADMIN}
+        >
           {Object.values(ROLES).map((r) => (
             <option key={r} value={r}>{r}</option>
           ))}

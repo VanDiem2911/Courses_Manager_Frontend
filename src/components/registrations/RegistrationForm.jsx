@@ -31,9 +31,31 @@ export default function RegistrationForm({ course, onSubmit, onCancel }) {
   const validate = () => {
     const errs = {};
     if (!form.fullName.trim()) errs.fullName = 'Họ tên không được rỗng';
-    if (!form.email.trim()) errs.email = 'Email không được rỗng';
-    else if (!/\S+@\S+\.\S+/.test(form.email)) errs.email = 'Email không đúng định dạng';
-    if (!form.phone.trim()) errs.phone = 'Số điện thoại không được rỗng';
+    
+    if (!form.email.trim()) {
+      errs.email = 'Email không được rỗng';
+    } else if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(form.email.trim())) {
+      errs.email = 'Email không đúng định dạng';
+    }
+    
+    if (!form.phone.trim()) {
+      errs.phone = 'Số điện thoại không được rỗng';
+    } else if (!/^(0[3|5|7|8|9])[0-9]{8}$/.test(form.phone.trim())) {
+      errs.phone = 'Số điện thoại không đúng định dạng (10 số, bắt đầu bằng 03, 05, 07, 08, 09)';
+    }
+
+    if (form.dateOfBirth) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(form.dateOfBirth)) {
+        errs.dateOfBirth = 'Ngày sinh không đúng định dạng (YYYY-MM-DD)';
+      } else {
+        const dob = new Date(form.dateOfBirth);
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        if (dob > today) {
+          errs.dateOfBirth = 'Ngày sinh không thể ở tương lai';
+        }
+      }
+    }
     return errs;
   };
 
@@ -107,6 +129,7 @@ export default function RegistrationForm({ course, onSubmit, onCancel }) {
           value={form.dateOfBirth}
           onChange={set('dateOfBirth')}
         />
+        {errors.dateOfBirth && <p className="text-red-500 text-xs mt-1">{errors.dateOfBirth}</p>}
       </div>
 
       <div className="flex justify-end gap-3 pt-2">

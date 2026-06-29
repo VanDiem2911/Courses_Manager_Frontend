@@ -301,11 +301,16 @@ function PromoGallery() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <Link to="/courses" className="lg:col-span-2 group overflow-hidden rounded-xl border border-gray-100 shadow-sm bg-gray-100 scroll-reveal scroll-left" style={{ '--reveal-delay': '100ms' }} data-scroll-reveal>
+          <Link
+            to="/courses"
+            className="lg:col-span-2 group overflow-hidden rounded-xl border border-gray-100 shadow-sm bg-gray-100 scroll-reveal scroll-left"
+            style={{ '--reveal-delay': '100ms' }}
+            data-scroll-reveal
+          >
             <img
               src={PROMO_IMAGES[0]}
               alt="Ứng dụng AI"
-              className="h-full min-h-[220px] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+              className="w-full aspect-[1900/480] object-cover transition-transform duration-300 group-hover:scale-[1.02]"
               loading="lazy"
             />
           </Link>
@@ -322,7 +327,7 @@ function PromoGallery() {
                 <img
                   src={image}
                   alt={index === 0 ? 'DevOps CI/CD' : 'Chuyên viên đồ họa web'}
-                  className="h-[170px] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  className="w-full aspect-[1900/480] object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                   loading="lazy"
                 />
               </Link>
